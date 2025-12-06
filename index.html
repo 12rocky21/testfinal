@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+<link rel="icon" type="image/png" href="./icon.avif">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg-gradient: linear-gradient(135deg, #fbe9e7, #fff3e0, #e8eaf6);
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --glass-border: rgba(255, 255, 255, 0.35);
+    --primary: #6a5acd;
+    --secondary: #ff7e5f;
+    --text: #3a3a3a;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--bg-gradient);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--text);
+    /* padding: 20px; */
+    text-align: center;
+  }
+
+  /* ---------------- NAVBAR ---------------- */
+  nav.navbar {
+    width: 100%;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .navbar .logo {
+    font-size: 1.5rem;
+    font-weight: 600;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+  }
+
+  .nav-links li a {
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 12px;
+    transition: 0.25s ease;
+  }
+
+.nav-links li a:hover,
+    .nav-links li a.active {
+      background: linear-gradient(120deg, var(--primary), var(--secondary));
+      color: #fff;
+    }
+
+  /* ---------------- HAMBURGER CSS ---------------- */
+  #menu-toggle {
+    display: none;
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+  }
+
+  .hamburger span {
+    width: 25px;
+    height: 3px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: 0.3s;
+  }
+
+  #menu-toggle:checked + .hamburger span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  #menu-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+  #menu-toggle:checked + .hamburger span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Slide-in mobile menu */
+  #menu-toggle:checked ~ .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: 100vh;
+    padding: 80px 20px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    border-left: 1px solid var(--glass-border);
+    gap: 20px;
+  }
+
+  /* ---------------- MAIN CONTAINER ---------------- */
+  .container {
+    width: 95%;
+    max-width: 650px;
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    padding: 40px;
+    border-radius: 22px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 40px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    color: transparent;
+    font-weight: 600;
+  }
+
+  p {
+    margin-top: 15px;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  .button-group {
+    margin-top: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .btn {
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background: linear-gradient(120deg, var(--primary), var(--secondary));
+    color: #fff;
+    font-weight: 500;
+    transition: 0.25s ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+  }
+
+  footer {
+    margin-top: 30px;
+    opacity: 0.7;
+    font-size: 0.85rem;
+  }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 768px) {
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hamburger {
+      display: flex;
+      margin-left: 12px;
+    }
+  }
+  .logo-icon{
+    color: white;
+  }
+  .logo-heart{
+    color: white;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo"><span class="logo-icon">💜</span> HAPPY NEW YEAR</div>
+  
+  <input type="checkbox" id="menu-toggle">
+  <label class="hamburger" for="menu-toggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </label>
+  
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="message.html">Message</a></li>
+    <li><a href="gifts.html">Gifts</a></li>
+    <li><a href="final.html">Just in Case</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+  <h1>Heyyy <span class="logo-heart">❤️</span></h1>
+  <p>Before you explore everything I made for you, take a deep breath… because every page comes straight from my heart.</p>
+  <p>Since you are not going to be here for the new year, I made this for you in advance</p>
+
+  <div class="button-group">
+    <a href="message.html" class="btn">A Message for You</a>
+    <a href="gifts.html" class="btn">Your Gift Space</a>
+    <a href="final.html" class="btn">Just in Case…</a>
+  </div>
+
+  <footer>Made with love, always.</footer>
+</div>
+
+</body>
+</html>
